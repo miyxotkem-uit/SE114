@@ -17,9 +17,9 @@
 
 CallingApp is a real-time group communication app for Android. People create servers, split them into chat and post channels, message each other with replies, mentions and media, and jump into group voice or video calls with screen sharing. The app runs on **Firebase** for data, sign-in and push, **Agora RTC** for calls and **Cloudinary** for media, with a small **Express** backend that issues call tokens and signs uploads.
 
-| Course | Team | Timeline | Status |
-| :-- | :-- | :-- | :-- |
-| SE114 · Intro to Mobile App Development · UIT, VNU-HCM | 4 members | Feb – Jun 2026 | Completed |
+| Course | Lecturer | Team | Timeline | Status |
+| :-- | :-- | :-- | :-- | :-- |
+| SE114 · Introduction to Mobile App Development (Nhập môn ứng dụng di động) · UIT, VNU-HCM | M.Sc. Nguyễn Tấn Toàn | 4 members | Feb – Jun 2026 | Completed |
 
 ## Highlights
 
@@ -151,4 +151,4 @@ Only the default instrumented-test scaffold is present; features were tested by 
   </tr>
 </table>
 
-<sub>Built for SE114 at the University of Information Technology, VNU-HCM, under the guidance of Nguyễn Tấn Toàn. Academic project — no open-source license is granted; all rights reserved by the authors.</sub>
+<sub>Built for SE114 at the University of Information Technology, VNU-HCM. Academic project — no open-source license is granted; all rights reserved by the authors.</sub>
