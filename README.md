@@ -70,7 +70,7 @@ flowchart LR
 
 The app is organised **by feature** — `auth`, `call`, `chat`, `friend`, `home`, `post`, `server` — each with its own UI, ViewModel and repository, in a multi-module Gradle build: `app`, `core/model`, `core/network` and `core/di` (Hilt). The backend checks Firebase ID tokens before handing out Agora tokens or Cloudinary signatures.
 
-<details>
+<details open>
 <summary><b>Tech stack</b></summary>
 <br />
 
@@ -86,7 +86,7 @@ The app is organised **by feature** — `auth`, `call`, `chat`, `friend`, `home`
 
 </details>
 
-<details>
+<details open>
 <summary><b>Project structure</b></summary>
 <br />
 
