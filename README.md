@@ -29,7 +29,7 @@
 - [🧪 Testing](#-testing)
 - [📄 Documentation](#-documentation)
 - [⚠️ Known Limitations](#️-known-limitations)
-- [👨‍💻 Team](#-team)
+- [👥 Team](#-team)
 - [🙏 Acknowledgements](#-acknowledgements)
 - [📜 License](#-license)
 
@@ -199,7 +199,7 @@ Only the default Android test scaffolding is present (`ExampleInstrumentedTest`)
 
 ---
 
-## 👨‍💻 Team
+## 👥 Team
 
 <table>
   <tr>
