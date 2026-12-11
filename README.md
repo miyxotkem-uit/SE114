@@ -128,7 +128,7 @@ node index.js                 # http://localhost:3000
 
 Put your Firebase service-account key at `calling-app-backend/serviceAccountKey.json`.
 
-**4 · App** — point the base URL in `core/network/.../ApiClient.java` at your backend, open the project in Android Studio and press **Run**.
+**4 · App** — the app calls `http://10.0.2.2:3000/` by default (your computer, as seen from the Android emulator). On a real device, change that default in `ApiClient.getBaseUrl()` (`core/network`). Then open the project in Android Studio and press **Run**.
 
 ### Tests
 
