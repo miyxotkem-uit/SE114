@@ -27,3 +27,4 @@ calling-app-backend/serviceAccountKey.json
 **/build/
 build/
 
+.idea/
