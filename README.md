@@ -1,180 +1,227 @@
 <!-- HEADER BANNER -->
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:4527A0,100:00BCD4&height=200&section=header&text=📞%20CallingApp&fontSize=55&fontColor=ffffff&desc=Discord-Style%20Community%2C%20Chat%20and%20Voice-Video%20Platform&descAlignY=75" width="100%" alt="Banner" />
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:4527A0,100:00BCD4&height=200&section=header&text=📞%20CallingApp&fontSize=55&fontColor=ffffff&desc=Real-Time%20Group%20Chat%20and%20Voice-Video%20Calling%20for%20Android&descAlignY=75" width="100%" alt="CallingApp banner" />
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Platform-Android-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android" />
-  <img src="https://img.shields.io/badge/Language-Java-007396?style=for-the-badge&logo=java&logoColor=white" alt="Java" />
-  <img src="https://img.shields.io/badge/Voice%2FVideo-Agora%20RTC-099DFD?style=for-the-badge&logo=webrtc&logoColor=white" alt="Agora" />
-  <img src="https://img.shields.io/badge/Backend-Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black" alt="Firebase" />
-  <img src="https://img.shields.io/badge/Media-Cloudinary-3448C5?style=for-the-badge&logo=cloudinary&logoColor=white" alt="Cloudinary" />
+  <img src="https://img.shields.io/badge/Course-SE114-0A66C2?style=for-the-badge" alt="Course SE114" />
+  <img src="https://img.shields.io/badge/UIT-VNU--HCM-003B73?style=for-the-badge" alt="UIT" />
+  <img src="https://img.shields.io/badge/Android-API%2032%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android API 32+" />
+  <img src="https://img.shields.io/badge/Java-17-007396?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java 17" />
+  <img src="https://img.shields.io/badge/Calls-Agora%20RTC-099DFD?style=for-the-badge&logo=webrtc&logoColor=white" alt="Agora" />
+  <img src="https://img.shields.io/badge/Backend-Firebase%20%2B%20Express-FFCA28?style=for-the-badge&logo=firebase&logoColor=black" alt="Firebase + Express" />
+</p>
+
+<p align="center">
+  <b>A community app with servers, channels, rich chat, posts and group voice/video calls with screen sharing.</b>
 </p>
 
 ---
 
-## 📞 Overview
+## 📑 Table of Contents
 
-**SE114_CallingApp** is a Discord-style Android community app combining server/channel organization, rich real-time text chat, and voice/video calling. It's built with a modular Gradle structure (`core/model`, `core/network`, `core/di`, `app`), backed by **Firebase** (Firestore, Realtime Database, Auth, Cloud Messaging), **Agora RTC** for calls, and **Cloudinary** for media, with a small **Node.js/Express** backend that issues Agora tokens and proxies Cloudinary uploads.
+- [📖 Overview](#-overview)
+- [✨ Key Features](#-key-features)
+- [🏛️ System Architecture](#️-system-architecture)
+- [🛠️ Technology Stack](#️-technology-stack)
+- [📂 Project Structure](#-project-structure)
+- [🚀 Getting Started](#-getting-started)
+- [🧪 Testing](#-testing)
+- [📄 Documentation](#-documentation)
+- [⚠️ Known Limitations](#️-known-limitations)
+- [👨‍💻 Team](#-team)
+- [🙏 Acknowledgements](#-acknowledgements)
+- [📜 License](#-license)
+
+---
+
+## 📖 Overview
+
+**CallingApp** is a real-time group communication app for Android. Users create servers, organise them into chat and post channels, message each other with replies, mentions and media, and jump into group voice/video calls. The Android client uses **Firebase** for data, auth and push, **Agora RTC** for calls and **Cloudinary** for media, with a small **Node.js/Express** backend that issues Agora tokens and signs Cloudinary uploads.
+
+| | |
+| :--- | :--- |
+| **Course** | SE114 — Introduction to Mobile App Development (Nhập môn Ứng dụng Di động) |
+| **University** | University of Information Technology (UIT), VNU-HCM |
+| **Type** | Team course project (4 members) |
+| **Timeline** | February – June 2026 |
+| **Status** | ✅ Completed |
 
 ---
 
 ## ✨ Key Features
 
 ### 🗂️ Servers & Channels
-- Create servers, invite/add members, and manage server settings (`CreateServerDialog`, `AddServerMemberDialog`, `ServerFragment`, `ServerViewModel`).
-- Organize servers into chat channels and post (community feed) channels (`PostChannelAdapter`, `ChatZoneAdapter`).
-- Join servers via a bottom-sheet join flow (`bottom_sheet_join_server`) and QR code support (`ic_qr_code`).
+- Create servers, add members and manage settings (`CreateServerDialog`, `AddServerMemberDialog`, `ServerFragment`).
+- Chat channels and post (feed) channels inside each server; join via bottom sheet or QR code.
 
 ### 💬 Chat
-- Real-time messaging with local caching for offline access (Room DB: `AppDatabase`, `MessageDao`, `CachedMessage`).
-- Rich chat features: replies, @mentions with autocomplete (`MentionAdapter`), reactions, pinned messages, media grid view, shared files/links tabs, in-chat search, and message reminders.
-- Chat info panel with tabs for members, shared files, shared links, and pinned messages (`ChatInfoPagerAdapter`, `ChatMembersFragment`, `SharedFilesFragment`, `SharedLinksFragment`).
-- Audio message playback with waveform UI (`AudioPlayerManager`, `lottie_audio_wave`).
+- Real-time messaging with offline cache in Room (`AppDatabase`, `MessageDao`, `CachedMessage`).
+- Replies, @mentions with autocomplete (`MentionAdapter`), reactions, pinned messages, in-chat search and message reminders (`ReminderReceiver`).
+- Chat info tabs for members, shared files, shared links and media grid (`ChatInfoPagerAdapter`, `SharedFilesFragment`, `MediaGridFragment`).
+- Voice messages with waveform playback (`AudioPlayerManager`); in-app image, video and document viewers.
 
-### 📞 Voice & Video Calling
-- Group voice/video calls powered by **Agora RTC SDK** (`VoiceCallRepository`, `CallActivity`, `VoiceCallFragment`, `CallForegroundService`).
-- Incoming call UI with ringing animation (`IncomingCallActivity`, `lottie_ringing`).
-- In-call controls: mute, camera toggle, camera switch, **virtual background removal** (Agora extension), and **screen sharing** (`MyScreenShareService`).
-- Participant grid view for group calls (`ParticipantAdapter`, `item_call_participant_grid`).
+### 📞 Voice & Video Calls
+- Group calls on Agora RTC (`VoiceCallRepository`, `CallActivity`, `VoiceCallFragment`) kept alive by `CallForegroundService`.
+- Incoming-call screen (`IncomingCallActivity`), mute, camera toggle/switch, **virtual background** and **screen sharing** (`MyScreenShareService`).
 
-### 🧑‍🤝‍🧑 Social & Community
-- Friends system: add, manage, and view friend profiles (`ManageFriendsFragment`, `AddFriendDialog`, `ProfileFragment`, `EditProfileFragment`).
-- Community feed: create posts, comment, and share within a server's post channel (`CreatePostFragment`, `PostChannelFragment`, `PostCommentFragment`, `CommentListAdapter`).
-- Home screen with direct-message list and a dedicated notifications tab (`HomeFragment`, `HomeDMAdapter`, `NotificationsFragment`).
+### 🧑‍🤝‍🧑 Social
+- Friends, profiles and profile editing (`friend` feature).
+- Posts with comments in post channels (`post` feature).
+- Home with direct messages and a notifications tab (`home` feature).
 
-### 🔔 Notifications & Background Services
-- Push notifications via Firebase Cloud Messaging (`MyFirebaseMessagingService`, `MessageNotificationService`, `NotificationActionReceiver`).
-- Scheduled reminders (`ReminderReceiver`) and network status monitoring (`NetworkMonitor`).
-
-### 🎨 Personalization
-- Light/dark theming and custom app wallpapers/backgrounds (`ThemeHelper`, `bg_cozy_study.png`, `bg_cyberpunk_office.png`, `bg_misty_forest.png`).
-- Upgrade/plan management UI (`UpgradePlanFragment`, `dialog_payment_method`).
-
-### 🖥️ Backend (`calling-app-backend`)
-- **Express.js** server issuing Agora RTC tokens (`agoraController.js`, `agoraRoutes.js`) for secure call session authentication.
-- **Cloudinary** upload endpoints for chat/media attachments (`cloudinaryController.js`, `cloudinaryRoutes.js`).
-- **Firebase Admin SDK** integration and auth middleware (`middlewares/auth.js`).
+### 🔔 Notifications & Personalisation
+- Push notifications via FCM (`MyFirebaseMessagingService`, `NotificationActionReceiver`), network status monitor (`NetworkMonitor`).
+- Light/dark theme and custom chat wallpapers (`ThemeHelper`).
 
 ---
 
 ## 🏛️ System Architecture
 
-The project uses a **modular, multi-module Gradle** structure on the client, paired with a lightweight Node.js backend:
+**MVVM + Repository**, organised **by feature**, in a **multi-module Gradle** build.
 
-1. **`app` module:** The main Android application — UI (Fragments/Activities), ViewModels, and feature-specific repositories, organized by feature (`auth`, `call`, `chat`, `friend`, `home`, `post`, `server`) plus shared `core` utilities (viewers, notifications, theming).
-2. **`core/model`:** Shared domain models (`User`, `Server`, `ServerMember`, `ChatChannel`, `CallChannel`, `Message`, `Comment`, `Post`, `PostChannel`, `Participant`, `NotificationItem`).
-3. **`core/network`:** Shared networking layer (`ApiClient`, `BackendService`) for talking to `calling-app-backend`.
-4. **`core/di`:** Dependency injection module (Hilt) wiring dependencies across features (`AppModule`).
-5. **Firebase:** Firestore/Realtime Database for servers, channels, messages, and profiles; Firebase Auth for sign-in; Cloud Messaging for push notifications. Rules are defined in `firestore.rules` and `database.rules.json`.
-6. **`calling-app-backend`:** Node.js/Express service responsible for Agora token generation and Cloudinary media handling, authenticated via Firebase.
+```mermaid
+flowchart LR
+    subgraph Android["Android app (Java, MVVM)"]
+        UI["Fragments / Activities"] --> VM["ViewModels"] --> R["Repositories"]
+    end
+    R --> FB[("Firebase<br/>Firestore · Realtime DB · Auth · FCM")]
+    R --> ROOM[("Room cache")]
+    R -- "Retrofit" --> BE["calling-app-backend<br/>Node.js / Express"]
+    BE --> AG["Agora token"]
+    BE --> CL["Cloudinary"]
+    R -- "RTC SDK" --> AGR["Agora RTC"]
+```
+
+1. **`app`:** UI, ViewModels and repositories per feature — `auth`, `call`, `chat`, `friend`, `home`, `post`, `server` — plus shared `core` (services, viewers, utils).
+2. **`core/model`:** shared domain models (`User`, `Server`, `ChatChannel`, `Message`, `Post`, …).
+3. **`core/network`:** `ApiClient` and `BackendService` (Retrofit) for the Express backend.
+4. **`core/di`:** Hilt modules wiring dependencies.
+5. **`calling-app-backend`:** Express server with `agora` and `cloudinary` modules, protected by a Firebase auth middleware.
 
 ---
 
 ## 🛠️ Technology Stack
 
-| Component | Technology | Description |
+| Component | Technology | Notes |
 | :--- | :--- | :--- |
-| **Development Environment** | `Android Studio` | Primary IDE. |
-| **Language** | `Java` | Application logic across all modules. |
-| **DI** | `Dagger Hilt` | Dependency injection (`core/di`). |
-| **Local Cache** | `Room` | Offline message caching (`AppDatabase`, `MessageDao`). |
-| **Networking** | `Retrofit` + `Gson` | REST calls to the backend. |
-| **Voice/Video** | `Agora RTC SDK` (full-sdk + virtual-background) | Group calls, virtual background. |
-| **Backend & Database** | `Firebase` (Firestore, Realtime Database, Auth, Cloud Messaging) | Data storage, auth, push notifications. |
-| **Media Storage** | `Cloudinary` (Android SDK + backend API) | Image/file uploads. |
-| **Image Loading** | `Glide` | Image loading/caching in the UI. |
-| **Animations** | `Lottie` | Ringing, typing, and audio-wave animations. |
-| **Backend Server** | `Node.js` / `Express` | Agora token issuance and Cloudinary proxy. |
-| **Build Tool** | `Gradle` (Kotlin DSL) | Multi-module build configuration. |
+| **Language** | `Java 17` | All Android modules |
+| **Android SDK** | `minSdk 32` · `targetSdk 36` | Gradle Kotlin DSL + version catalog |
+| **DI** | `Dagger Hilt` | `core/di` |
+| **Local cache** | `Room` | Offline messages |
+| **Networking** | `Retrofit 2` + `Gson` | Calls to the backend |
+| **Calls** | `Agora RTC 4.6.3` (full SDK + virtual background) | Voice, video, screen share |
+| **Cloud** | `Firebase` Firestore · Realtime DB · Auth · FCM | Rules in `firestore.rules`, `database.rules.json` |
+| **Media** | `Cloudinary` · `Glide` · `Lottie` | Uploads, image loading, animations |
+| **Backend** | `Node.js` · `Express 5` · `firebase-admin` · `agora-access-token` | `calling-app-backend/` |
+| **IDE** | `Android Studio` | — |
 
 ---
 
 ## 📂 Project Structure
 
-*   **`app`**: Main Android app module — feature packages (`auth`, `call`, `chat`, `friend`, `home`, `post`, `server`) plus `core` UI utilities (viewers, notification/reminder services, theming).
-*   **`core/model`**: Shared domain model classes.
-*   **`core/network`**: Shared API client and backend service interface.
-*   **`core/di`**: Hilt dependency injection module.
-*   **`calling-app-backend`**: Node.js/Express backend — Agora and Cloudinary modules, Firebase config, auth middleware.
-*   **`database.rules.json`**: Firebase Realtime Database security rules.
-*   **`firestore.rules`**: Firestore security rules.
-*   **`gradle`**: Gradle wrapper and version catalog (`libs.versions.toml`).
+```text
+SE114/
+├── app/                              # Android application module
+│   ├── src/main/java/.../features/   # auth, call, chat, friend, home, post, server
+│   ├── src/main/java/.../core/       # services, utils, viewers, di
+│   └── google-services.json          # Firebase config (replace with yours)
+├── core/
+│   ├── model/                        # shared models
+│   ├── network/                      # ApiClient, BackendService
+│   └── di/                           # Hilt modules
+├── calling-app-backend/              # Express backend
+│   ├── modules/agora/                # token endpoints
+│   ├── modules/cloudinary/           # upload endpoints
+│   ├── middlewares/auth.js           # Firebase ID-token check
+│   └── .env.example
+├── firestore.rules · database.rules.json
+└── gradle/libs.versions.toml         # version catalog
+```
 
 ---
 
 ## 🚀 Getting Started
 
 ### Prerequisites
-*   **Android Studio** (recent stable version)
-*   **JDK** compatible with the project's Gradle/Java configuration
-*   A **Firebase project** with Firestore/Realtime Database, Authentication, and Cloud Messaging enabled
-*   An **Agora.io** project (App ID + token server credentials)
-*   A **Cloudinary** account for media storage
-*   **Node.js** (for running `calling-app-backend`)
+- **Android Studio** (recent stable) with **JDK 17**
+- A device or emulator on **Android 12L (API 32)** or newer
+- A **Firebase** project (Auth, Firestore, Realtime Database, Cloud Messaging)
+- An **Agora** project (App ID + App Certificate) and a **Cloudinary** account
+- **Node.js** 18+
 
-### Installation & Setup
+### 1. Clone
+```bash
+git clone https://github.com/miyxotkem/SE114.git
+cd SE114
+```
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/miyxotkem/SE114_CallingApp.git
-   ```
+### 2. Firebase
+- Replace `app/google-services.json` with the one from your Firebase project.
+- Deploy `firestore.rules` and `database.rules.json`.
 
-2. **Set up Firebase:**
-   - Create a Firebase project and enable Authentication, Firestore/Realtime Database, and Cloud Messaging.
-   - Download `google-services.json` and place it in `app/` (already present as a placeholder in this repo — replace with your own).
-   - Deploy `database.rules.json` and `firestore.rules` to your project.
+### 3. Backend
+```bash
+cd calling-app-backend
+cp .env.example .env    # PORT, AGORA_APP_ID, AGORA_APP_CERTIFICATE, CLOUDINARY_*
+npm install
+node index.js           # http://localhost:3000 by default
+```
+Routes: `/api/agora/*` and `/api/cloudinary/*` (also under `/api/v1/`). Place your Firebase service-account key at `calling-app-backend/serviceAccountKey.json` (read by `config/firebase.js`); requests must carry a Firebase ID token (`Authorization: Bearer …`).
 
-3. **Set up the backend:**
-   ```bash
-   cd calling-app-backend
-   cp .env.example .env   # fill in Agora, Cloudinary, and Firebase credentials
-   npm install
-   node index.js
-   ```
-
-4. **Configure the Android app:**
-   - Point `core/network`'s `ApiClient` base URL at your running backend.
-   - Add your Agora App ID to the relevant call configuration.
-
-5. **Open in Android Studio:**
-   - Open the repository root and let Gradle sync.
-
-6. **Build and Run:**
-   - Select a device or emulator and click **Run**.
+### 4. Android app
+Point the base URL in `core/network/.../ApiClient.java` at your backend, open the project root in Android Studio, let Gradle sync and press **Run**.
 
 ---
 
-## 🤝 Contributing
+## 🧪 Testing
 
-Contributions, issues, and feature requests are welcome!
-
-1. Fork the repository.
-2. Create a new branch (`git checkout -b feature/YourFeatureName`).
-3. Commit your changes (`git commit -m 'Add some feature'`).
-4. Push to the branch (`git push origin feature/YourFeatureName`).
-5. Open a Pull Request.
+Only the default Android test scaffolding is present (`ExampleInstrumentedTest`). Features were tested manually on devices; use cases and test scenarios are in the project report.
 
 ---
 
-## 👨‍💻 Team & Collaborators
+## 📄 Documentation
 
-**Võ Tấn Nhã**  
-*Software Engineering Student @ UIT*
-* **GitHub:** [@nha-blip](https://github.com/nha-blip)
-* **Focus:** Full-Stack .NET, System Architecture & API Design
+| Document | Path |
+| :--- | :--- |
+| Firestore security rules | [`firestore.rules`](firestore.rules) |
+| Realtime Database rules | [`database.rules.json`](database.rules.json) |
+| Backend env template | [`calling-app-backend/.env.example`](calling-app-backend/.env.example) |
+| Project report (Vietnamese) | Kept in the SE361 repo: [`Bao_cao_CallingApp_FINAL_v11.docx`](https://github.com/miyxotkem/SE361/blob/main/Bao_cao_CallingApp_FINAL_v11.docx) |
 
-**Thinh Phat Ho**  
-*Software Engineering Student @ UIT*
-* **GitHub:** [@miyxotkem](https://github.com/miyxotkem)
-* **Focus:** Full-Stack .NET, System Architecture & API Design
+---
 
-**Đinh Quang Nhật**  
-*Software Engineering Student @ UIT*
-* **GitHub:** [@PeterBrr](https://github.com/PeterBrr)
-* **Focus:** Full-Stack .NET, System Architecture & API Design
+## ⚠️ Known Limitations
 
-**innguyen**  
-*Software Engineering Student @ UIT*
-* **GitHub:** [@innguyen](https://github.com/innguyen)
-* **Focus:** Full-Stack .NET, System Architecture & API Design
+- Requires Android 12L (API 32) or newer.
+- Calls depend on the backend being reachable to fetch Agora tokens.
+- No automated tests beyond the template.
+
+---
+
+## 👨‍💻 Team
+
+<table>
+  <tr>
+    <td align="center"><a href="https://github.com/nha-blip"><img src="https://github.com/nha-blip.png" width="90" alt="Võ Tấn Nhã" /><br /><b>Võ Tấn Nhã</b></a><br /><sub>Developer</sub></td>
+    <td align="center"><a href="https://github.com/miyxotkem"><img src="https://github.com/miyxotkem.png" width="90" alt="Hồ Thịnh Phát" /><br /><b>Hồ Thịnh Phát</b></a><br /><sub>Developer</sub></td>
+    <td align="center"><a href="https://github.com/PeterBrr"><img src="https://github.com/PeterBrr.png" width="90" alt="Đinh Quang Nhật" /><br /><b>Đinh Quang Nhật</b></a><br /><sub>Developer</sub></td>
+    <td align="center"><a href="https://github.com/innguyen"><img src="https://github.com/innguyen.png" width="90" alt="Bùi Trần Trọng Nguyên" /><br /><b>Bùi Trần Trọng Nguyên</b></a><br /><sub>Developer</sub></td>
+  </tr>
+</table>
+
+---
+
+## 🙏 Acknowledgements
+
+- **Nguyễn Tấn Toàn** — instructor of SE114, UIT.
+
+---
+
+## 📜 License
+
+This is an academic project developed for **SE114** at UIT. No open-source license has been granted: all rights reserved by the authors. Please contact the team before reusing the code.
+
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:4527A0,100:00BCD4&height=100&section=footer" width="100%" alt="footer" />
+</p>
